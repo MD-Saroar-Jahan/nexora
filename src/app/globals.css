@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fcfdff;
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #fcfdff;
+  color: #0f172a;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Signature architectural white-theme hero canvas */
+.nexora-hero-canvas {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(14, 165, 233, 0.11) 0px, transparent 45%),
+    radial-gradient(at 90% 8%, rgba(99, 102, 241, 0.1) 0px, transparent 45%),
+    radial-gradient(at 60% 85%, rgba(249, 115, 22, 0.06) 0px, transparent 45%),
+    linear-gradient(to right, rgba(226, 232, 240, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.42) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+.nexora-light-mesh {
+  background-color: #fcfdff;
+  background-image:
+    radial-gradient(at 15% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 48%),
+    radial-gradient(at 85% 5%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
+    radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Crisp elevated white surface */
+.nexora-surface {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.06);
+}
+
+/* High-contrast jewel gradient text calibrated for white backgrounds */
+.nexora-gradient-text {
+  background: linear-gradient(100deg, #0284c7 0%, #2563eb 48%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.claude-gradient-text {
+  background: linear-gradient(100deg, #c2410c 0%, #ea580c 55%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slick primary button */
+.nexora-btn-primary {
+  background: linear-gradient(100deg, #0284c7 0%, #2563eb 52%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.nexora-btn-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.42);
+}
+
+.nexora-btn-primary:active {
+  transform: scale(0.985);
+}
+
+/* Zero-glitch GPU-accelerated card hover */
+.slick-card {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.slick-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(59, 130, 246, 0.36);
+  box-shadow: 0 18px 38px -16px rgba(15, 23, 42, 0.1);
+}
+
+/* Smooth, unhurried GPU-only slide reveal — triggers only when well inside viewport */
+.reveal-base {
+  opacity: 0;
+  backface-visibility: hidden;
+  transition-property: opacity, transform;
+  transition-duration: 1.05s, 1.35s;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94), cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+@media (min-width: 768px) {
+  .reveal-base {
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+.reveal-up {
+  transform: translate3d(0, 36px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(36px, 0, 0);
+}
+
+.reveal-none {
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-settled {
+  will-change: auto;
+  transition-delay: 0ms !important;
+}
+
+/* Gentle GPU float for hero badge */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
