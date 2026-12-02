@@ -14,7 +14,7 @@ Built with **Next.js 15 (App Router)**, **Tailwind CSS**, **MongoDB (Mongoose)**
    MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/nexora_ai?retryWrites=true&w=majority
 
    ADMIN_EMAIL= admin email
-   ADMIN_PASSWORD=admin pasword
+   ADMIN_PASSWORD=admin password
    JWT_SECRET=your secret key
 
    NEXT_PUBLIC_BKASH_NUMBER=01700-000000
